@@ -1,0 +1,37 @@
+<!--pages/daily/daily.wxml-->
+<view class="daily-page">
+  <view class="hero">
+    <text class="hero-title">记录今天</text>
+    <text class="hero-sub">本地保存，随时可改</text>
+  </view>
+
+  <view class="date-card" hover-class="date-card--hover" hover-stay-time="80">
+    <text class="date-label">日期</text>
+    <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+      <view class="date-value-row">
+        <text class="date-value">{{currentDate}}</text>
+        <text class="date-chev">更改</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="panel">
+    <view class="panel-head">
+      <text class="panel-title">正文</text>
+      <text class="panel-hint">{{contentLen}} 字</text>
+    </view>
+    <textarea
+      class="field-main"
+      placeholder="写点什么… 心情、做过的事、一闪而过的想法都可以"
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="-1"
+      show-confirm-bar="{{true}}"
+      cursor-spacing="24"
+    />
+  </view>
+
+  <view class="footer-actions">
+    <button class="btn-save" bindtap="saveRecord" hover-class="btn-save--hover">保存到本机</button>
+  </view>
+</view>

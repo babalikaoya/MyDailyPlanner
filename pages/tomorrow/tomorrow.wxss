@@ -1,0 +1,63 @@
+/* pages/tomorrow/tomorrow.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.add-section {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 60rpx;
+  padding: 12rpx 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.add-section input {
+  flex: 1;
+  font-size: 30rpx;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 24rpx 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.05);
+}
+
+.task-text {
+  flex: 1;
+  margin-left: 20rpx;
+  font-size: 32rpx;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.delete-btn {
+  padding: 10rpx;
+  font-size: 40rpx;
+  color: #ff4d4f;
+}
+
+.empty-tip {
+  text-align: center;
+  margin-top: 100rpx;
+  color: #bbb;
+  font-size: 32rpx;
+}

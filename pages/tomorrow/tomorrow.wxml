@@ -1,0 +1,33 @@
+<!--pages/tomorrow/tomorrow.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📋 明天要做的事</text>
+  </view>
+
+  <!-- 新增任务区域 -->
+  <view class="add-section">
+    <input placeholder="写一个新任务..." bindinput="onTaskInput" value="{{newTaskText}}" />
+    <button size="mini" type="primary" bindtap="addTask">➕ 添加</button>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-list">
+    <block wx:for="{{tasks}}" wx:key="id">
+      <view class="task-item">
+        <checkbox-group bindchange="toggleComplete" data-id="{{item.id}}">
+          <checkbox checked="{{item.completed}}" color="#07c160" />
+        </checkbox-group>
+        <text class="task-text {{item.completed ? 'completed' : ''}}">{{item.text}}</text>
+        <view class="delete-btn" bindtap="deleteTask" data-id="{{item.id}}">🗑️</view>
+      </view>
+    </block>
+
+    <!-- 空状态提示 -->
+    <view wx:if="{{tasks.length === 0}}" class="empty-tip">
+      🎉 明天没有待办，轻松一下吧～
+    </view>
+  </view>
+
+  <!-- 辅助按钮：清除已完成 -->
+  <button type="default" size="mini" bindtap="clearCompleted" style="margin-top: 40rpx;">清除已完成任务</button>
+</view>
